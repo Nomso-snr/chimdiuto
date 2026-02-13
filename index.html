@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day, Chimdiuto ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E91E63;
+            --secondary: #9C27B0;
+            --accent: #FF4081;
+            --bg-dark: #1a0a1f;
+            --bg-gradient: #1a0a1f;
+            --text-primary: #FFFFFF;
+            --text-secondary: #FFB6C1;
+            --heart-color: #FF2D55;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -100px;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+        }
+
+        .heart::before {
+            content: '♥';
+            font-size: inherit;
+            color: var(--heart-color);
+            text-shadow: 0 0 10px var(--heart-color), 0 0 20px var(--primary);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .hero-content {
+            opacity: 0;
+            animation: fadeInUp 1.5s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-shadow: none;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .name-highlight {
+            display: inline-block;
+            color: var(--accent);
+            font-weight: 600;
+            animation: heartPulse 1.5s ease-in-out infinite;
+            position: relative;
+        }
+
+        .name-highlight::before,
+        .name-highlight::after {
+            content: '♥';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1rem;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        .name-highlight::before {
+            left: -25px;
+        }
+
+        .name-highlight::after {
+            right: -25px;
+            animation-delay: 0.75s;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% {
+                transform: translateY(-50%) scale(1);
+            }
+            50% {
+                transform: translateY(-50%) scale(1.3);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 24px;
+            height: 24px;
+            border-right: 3px solid var(--text-secondary);
+            border-bottom: 3px solid var(--text-secondary);
+            transform: rotate(45deg);
+            opacity: 0.6;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-7px);
+            }
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 80px 20px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s ease;
+        }
+
+        .message-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .heart-divider {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 2.5rem;
+            color: var(--primary);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .message-image {
+            max-width: 500px;
+            width: 90%;
+            height: auto;
+            border-radius: 15px;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 15px 50px rgba(233, 30, 99, 0.4);
+            border: 2px solid rgba(233, 30, 99, 0.3);
+            animation: fadeInUp 1.5s ease forwards;
+        }
+
+        .love-letter {
+            background: linear-gradient(135deg, rgba(233, 30, 99, 0.1), rgba(156, 39, 176, 0.1));
+            border: 1px solid rgba(233, 30, 99, 0.3);
+            border-radius: 20px;
+            padding: 50px 40px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(233, 30, 99, 0.2);
+        }
+
+        .love-letter h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .love-letter p {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .love-letter .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: var(--text-secondary);
+            font-size: 1.4rem;
+        }
+
+        .love-letter .signature span {
+            display: block;
+            font-size: 1.8rem;
+            color: var(--accent);
+            font-family: 'Playfair Display', serif;
+            margin-top: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(180deg, transparent, rgba(233, 30, 99, 0.1));
+        }
+
+        .footer-message {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .footer-hearts {
+            font-size: 2rem;
+            letter-spacing: 10px;
+        }
+
+        /* Sparkle Effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+
+            .hero-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .name-highlight::before,
+            .name-highlight::after {
+                display: none;
+            }
+
+            .love-letter {
+                padding: 30px 20px;
+            }
+
+            .love-letter h2 {
+                font-size: 1.6rem;
+            }
+
+            .love-letter p {
+                font-size: 1.1rem;
+                text-align: left;
+            }
+
+            .love-letter .signature {
+                text-align: center;
+            }
+
+            .message-section {
+                padding: 40px 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .love-letter h2 {
+                font-size: 1.4rem;
+            }
+
+            .footer-message {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Happy Valentine's Day</h1>
+            <p class="hero-subtitle">
+                My most special person,
+                <span class="name-highlight">Chimdiuto</span>
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Love Message Section -->
+    <section class="message-section" id="messageSection">
+        <div class="container">
+            <div class="heart-divider">♥ ♥ ♥</div>
+            
+            <img src="GJCZ6440.JPG" alt="My love" class="message-image">
+            
+            <div class="love-letter">
+                <h2>My Dearest Chimdiuto,</h2>
+                
+                <p>
+                    On this beautiful Valentine's Day, I find myself thinking about you and how incredibly blessed I am to have you in my life. You are not just my best friend—you are my soulmate, my confidant, and the person who makes my world complete.
+                </p>
+                
+                <p>
+                    Every moment we've shared together has been a treasure, and every memory we've created holds a special place in my heart. Your smile brightens my darkest days, your laughter is my favorite melody, and your presence brings me a peace I never knew existed.
+                </p>
+                
+                <p>
+                    I love you more than words could ever express. You are the reason I believe in love—true, deep, unconditional love that grows stronger with each passing day. Thank you for being my bestbite, my best friend, and my greatest joy.
+                </p>
+                
+                <p>
+                    Today, I want you to know that you are cherished beyond measure. You are the love of my life, my best friend, i love you so much Marvelous. I promise to love you forever, through all the ups and downs, through every season of life.
+                </p>
+                
+                <p>
+                    Happy Valentine's Day, my love. Thank you for being exactly who you are.
+                </p>
+                
+                <div class="signature">
+                    Forever yours,
+                    <span>With all my love Chinomso ❤️</span>
+                </div>
+            </div>
+            
+            <div class="heart-divider">♥ ♥ ♥</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-message">Love you forever and always <br>
+         NOMSO </p>
+        <div class="footer-hearts">♥ ♥ ♥ ♥ ♥</div>
+    </footer>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const heartCount = 25;
+            
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                
+                // Random properties
+                const size = Math.random() * 20 + 15;
+                const left = Math.random() * 100;
+                const duration = Math.random() * 8 + 8;
+                const delay = Math.random() * 10;
+                
+                heart.style.fontSize = size + 'px';
+                heart.style.left = left + '%';
+                heart.style.animationDuration = duration + 's';
+                heart.style.animationDelay = delay + 's';
+                
+                container.appendChild(heart);
+            }
+        }
+
+        // Scroll reveal animation
+        function handleScrollReveal() {
+            const messageSection = document.getElementById('messageSection');
+            const rect = messageSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (rect.top < windowHeight - 100) {
+                messageSection.classList.add('visible');
+            }
+        }
+
+        // Create sparkle effects
+        function createSparkles() {
+            const hero = document.querySelector('.hero-content');
+            
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                const delay = Math.random() * 2;
+                
+                sparkle.style.left = x + '%';
+                sparkle.style.top = y + '%';
+                sparkle.style.animationDelay = delay + 's';
+                
+                hero.appendChild(sparkle);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createHearts();
+            createSparkles();
+            handleScrollReveal();
+            
+            window.addEventListener('scroll', handleScrollReveal);
+        });
+    </script>
+</body>
+</html>
